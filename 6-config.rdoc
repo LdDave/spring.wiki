@@ -1,0 +1,14 @@
+Controller
+
+//ApplicationContext applicationContext = new ClassPathXmlApplicationContext("sv/com/inco/jdbc/SpringContext.xml");
+    //JavaREJefePDao go_REDao = (JavaREJefePDao) applicationContext.getBean("JavaREJefePDao");
+
+Dao
+    
+    private JdbcTemplate jdbcTemplate;
+    public void setJdbcTemplate(JdbcTemplate jdbcTemplate) {
+	this.jdbcTemplate = jdbcTemplate;
+    }
+    public JdbcTemplate getJdbcTemplate() {
+        return jdbcTemplate;
+    }
