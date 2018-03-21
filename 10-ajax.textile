@@ -1,4 +1,7 @@
-$.ajax( "example.php" )
+$.ajax({
+  url:"url",
+  data: {data:"1"}
+  })
   .done(function() {
     alert( "success" );
   })
