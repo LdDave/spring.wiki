@@ -1,0 +1,31 @@
+@RequestMapping("/")
+    public String getHome(){    
+        return("redirect:/ReclamosExpress");
+    }
+    
+    @RequestMapping("/ReclamosExpress")
+    public ModelAndView getVistaPrincipal(HttpServletRequest po_request, HttpServletResponse po_response) throws IOException{                                                                    
+        getTipoProceso();
+        return new ModelAndView("jspVistaREJPlanta");         
+    }
+    
+    @RequestMapping("/getDetalles")
+    public @ResponseBody
+    Map<String, Object> getDetalles(HttpServletRequest po_request, HttpServletResponse po_response){           
+        String lc_IdReclamo=(po_request.getParameter("idReclamo"));    
+        Map<String,Object> lo_map = new HashMap<String,Object>();         
+        
+        List<JavaBeanActaReclamoDet> lo_list=go_REDao.getReclamosInfGeneral(lc_IdReclamo);
+        List<JavaBeanNCriterio> lo_list2 = go_REDao.getReclamoCriterios(lc_IdReclamo);        
+        
+        lo_map.put("det_1", lo_list);
+        lo_map.put("det_2", lo_list2);
+    return lo_map;                                                  
+    }
+    
+       @RequestMapping("/getDescripRE")
+    public @ResponseBody
+    List<JavaBeanManttoDescrip> getDescripRE(){           
+            List<JavaBeanManttoDescrip> lo_list = go_REDao.getDescripRE();
+    return lo_list;
+    }
