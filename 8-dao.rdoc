@@ -1,0 +1,15 @@
+@Override
+    public List<JavaBeanEncargadoPlanta> getEncargadoPlanta(){
+        String lc_sqlString="SELECT PLANTA,ENCARGADO FROM PRODUCCION.PRD_PLANTAS";
+        
+        return getJdbcTemplate().query(lc_sqlString,new RowMapper<JavaBeanEncargadoPlanta>(){  
+        @Override
+        public JavaBeanEncargadoPlanta mapRow(ResultSet po_resultSet, int po_row) throws SQLException {  
+            JavaBeanEncargadoPlanta lo_beanEncargado=new JavaBeanEncargadoPlanta();  
+            lo_beanEncargado.setIdPlanta(po_resultSet.getString(1));
+            lo_beanEncargado.setEncargado(po_resultSet.getString(2));
+            
+            return lo_beanEncargado;  
+        }  
+        });        
+    }
