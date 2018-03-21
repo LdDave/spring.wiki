@@ -1,3 +1,7 @@
+@Repository("JavaREJefePDao")
+public class Dao implements interfaceDao
+
+
 @Override
     public List<JavaBeanEncargadoPlanta> getEncargadoPlanta(){
         String lc_sqlString="SELECT PLANTA,ENCARGADO FROM PRODUCCION.PRD_PLANTAS";
